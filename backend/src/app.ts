@@ -11,7 +11,6 @@ import aiRoutes from "./routes/ai.routes";
 import { errorHandler } from "./middleware/error.middleware";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
-import mongoSanitize from "express-mongo-sanitize";
 import morgan from "morgan";
 import { notFound } from "./middleware/notFound.middleware";
 
@@ -19,7 +18,8 @@ const app = express();
 
 app.use(
   cors({
-    origin: "http://localhost:3000",
+    origin: ["http://localhost:3000", "http://10.190.86.101:3000"],
+
     credentials: true,
   }),
 );
@@ -29,8 +29,6 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(helmet());
-
-app.use(mongoSanitize());
 
 app.use(morgan("dev"));
 
